@@ -90,6 +90,11 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
+        with:
+          # Docker Hub through a pull-through mirror: the home runners share one IP (429s, 2026-12-03).
+          buildkitd-config-inline: |
+            [registry."docker.io"]
+              mirrors = ["mirror.gcr.io"]
 
       - name: Read Cbox Init version
         id: versions
