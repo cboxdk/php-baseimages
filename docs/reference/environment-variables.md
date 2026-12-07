@@ -141,7 +141,8 @@ These user-friendly variables are automatically mapped to Cbox Init process cont
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `LARAVEL_OPTIMIZE_ENABLED` | `false` | Run `config:cache`, `route:cache`, `view:cache` on startup |
+| `LARAVEL_OPTIMIZE_ENABLED` | `false` | Run `config:cache`, `route:cache`, `view:cache` on startup. If one fails, the container stops with the command named |
+| `LARAVEL_OPTIMIZE_ALLOW_FAILURE` | `false` | Continue container startup if a Laravel cache fails to build (logs a warning) |
 | `LARAVEL_MIGRATE_ENABLED` | `false` | Run `php artisan migrate --force` on startup |
 | `LARAVEL_MIGRATE_ALLOW_FAILURE` | `false` | Continue container startup if migrations fail |
 | `LARAVEL_MIGRATE_ISOLATED` | `auto` | `--isolated` lock so replicas don't race migrations. `auto` = use when artisan supports it, and drop it if the cache lock itself can't bootstrap (first deploy without a cache table); `true`/`false` to force |
