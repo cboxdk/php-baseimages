@@ -134,6 +134,12 @@ on:
 # which is what made it slow enough to be switched off entirely.
 # ═══════════════════════════════════════════════════════════════════════════════
 
+# Docker's build record (a .dockerbuild artifact per image, up to 350 MB with
+# its cache logs, kept 90 days) filled cboxdk's Actions storage, which stopped
+# every repository's artifacts. The job summary stays; the record is not kept.
+env:
+  DOCKER_BUILD_RECORD_UPLOAD: false
+
 jobs:
   # ─────────────────────────────────────────────────────────────────────────────
   # AMD64 build (native on GitHub-hosted runner)
