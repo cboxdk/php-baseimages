@@ -18,6 +18,8 @@
 # ============================================================================
 # PHP Version (parameterized - pass via --build-arg)
 # ============================================================================
+ARG NPM_TAR_VERSION=8.1.7
+ARG NPM_TAR_INTEGRITY=sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==
 ARG PHP_VERSION=8.5
 
 # ============================================================================
@@ -510,6 +512,16 @@ RUN apt-get purge -y --auto-remove $PHPIZE_DEPS \
 
 # ImageMagick Security Policy (Debian uses ImageMagick-6)
 COPY php-base/common/imagemagick-policy.xml /etc/ImageMagick-6/policy.xml
+
+# Node 22's npm 10 bundles tar 7, whose HIGH CVEs are fixed only in tar 8, a new
+# API npm does not call yet. Swap in tar 8 behind an adapter that gives npm the
+# tar 7 calls it makes; install.sh proves pack, install, ci, diff and -g work
+# and fails the build if not. Drop this when npm ships tar 8 itself.
+ARG NPM_TAR_VERSION
+ARG NPM_TAR_INTEGRITY
+COPY php-base/common/npm-tar8 /tmp/npm-tar8
+RUN sh /tmp/npm-tar8/install.sh "${NPM_TAR_VERSION}" "${NPM_TAR_INTEGRITY}" \
+    && rm -rf /tmp/npm-tar8 && npm cache clean --force
 
 # ============================================================================
 # CHROMIUM BASE - Add Chromium for Browsershot/Dusk/Puppeteer

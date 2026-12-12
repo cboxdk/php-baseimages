@@ -72,7 +72,9 @@
     "fpm_exporter_sha256": {
       "linux-amd64": "9b19e878e5bfd8087e484f3df5a1e8b718bff03ef4a55c5ed35db8ab72931c50",
       "linux-arm64": "617b9c039cda1822f070da0960cf8a40a194d3c5b09c2e72d3a6b971b5079d65"
-    }
+    },
+    "npm_tar": "8.1.7",
+    "npm_tar_integrity": "sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ=="
   },
   "deprecation_policy": {
     "php_removal_after_eol_months": 6,
