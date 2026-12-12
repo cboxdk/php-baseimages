@@ -1,0 +1,8 @@
+{
+  "name": "@cboxdk/npm-tar8-adapter",
+  "version": "1.0.0",
+  "description": "Gives npm 12 the tar 7 stream API it calls, on top of tar 8 in ./node_modules/tar",
+  "license": "MIT",
+  "private": true,
+  "main": "index.js"
+}

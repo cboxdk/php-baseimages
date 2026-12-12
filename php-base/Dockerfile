@@ -19,7 +19,9 @@
 # PHP Version (parameterized - pass via --build-arg)
 # ============================================================================
 ARG COMPOSER_VERSION=2.11.1
-ARG NPM_VERSION=12.2.2
+ARG NPM_VERSION=12.2.3
+ARG NPM_TAR_VERSION=8.1.7
+ARG NPM_TAR_INTEGRITY=sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==
 ARG PLAYWRIGHT_VERSION=1.65.0
 ARG PHP_VERSION=8.5
 
@@ -527,6 +529,16 @@ COPY php-base/common/imagemagick-policy.xml /etc/ImageMagick-7/policy.xml
 # npm separately; changing this tool must invalidate the full-build fingerprint.
 ARG NPM_VERSION
 RUN npm install --global "npm@${NPM_VERSION}" && npm cache clean --force
+
+# npm 12 still bundles tar 7, whose HIGH CVEs are fixed only in tar 8, a new
+# API npm does not call yet. Swap in tar 8 behind an adapter that gives npm the
+# tar 7 calls it makes; install.sh proves pack, install, ci, diff and -g work
+# and fails the build if not. Drop this when npm ships tar 8 itself.
+ARG NPM_TAR_VERSION
+ARG NPM_TAR_INTEGRITY
+COPY php-base/common/npm-tar8 /tmp/npm-tar8
+RUN sh /tmp/npm-tar8/install.sh "${NPM_TAR_VERSION}" "${NPM_TAR_INTEGRITY}" \
+    && rm -rf /tmp/npm-tar8 && npm cache clean --force
 
 
 # Trixie makes HEIC/AVIF encoders optional recommendations. Keep writes
