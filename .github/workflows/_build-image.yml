@@ -225,6 +225,8 @@ jobs:
             echo "NODE_VERSION=$(jq -r '.node.version' versions.json)" >> $GITHUB_OUTPUT
             echo "SPX_VERSION=$(ext spx)" >> $GITHUB_OUTPUT
             echo "NPM_VERSION=$(jq -r '.tools.npm' versions.json)" >> $GITHUB_OUTPUT
+            echo "NPM_TAR_VERSION=$(jq -r '.tools.npm_tar' versions.json)" >> $GITHUB_OUTPUT
+            echo "NPM_TAR_INTEGRITY=$(jq -r '.tools.npm_tar_integrity' versions.json)" >> $GITHUB_OUTPUT
             echo "BUN_VERSION=$(jq -r '.tools.bun' versions.json)" >> $GITHUB_OUTPUT
             echo "PLAYWRIGHT_VERSION=$(jq -r '.tools.playwright' versions.json)" >> $GITHUB_OUTPUT
             echo "COMPOSER_VERSION=$(jq -r '.tools.composer' versions.json)" >> $GITHUB_OUTPUT
@@ -378,6 +380,8 @@ jobs:
           PLAYWRIGHT_VERSION=${{ steps.versions.outputs.PLAYWRIGHT_VERSION }}
           BUN_VERSION=${{ steps.versions.outputs.BUN_VERSION }}
           NPM_VERSION=${{ steps.versions.outputs.NPM_VERSION }}
+          NPM_TAR_VERSION=${{ steps.versions.outputs.NPM_TAR_VERSION }}
+          NPM_TAR_INTEGRITY=${{ steps.versions.outputs.NPM_TAR_INTEGRITY }}
           SPX_VERSION=${{ steps.versions.outputs.SPX_VERSION }}
           TELEMETRY_NATIVE_VERSION=${{ steps.versions.outputs.TELEMETRY_NATIVE_VERSION }}
           VERSIONS
@@ -563,6 +567,8 @@ jobs:
             echo "NODE_VERSION=$(jq -r '.node.version' versions.json)" >> $GITHUB_OUTPUT
             echo "SPX_VERSION=$(ext spx)" >> $GITHUB_OUTPUT
             echo "NPM_VERSION=$(jq -r '.tools.npm' versions.json)" >> $GITHUB_OUTPUT
+            echo "NPM_TAR_VERSION=$(jq -r '.tools.npm_tar' versions.json)" >> $GITHUB_OUTPUT
+            echo "NPM_TAR_INTEGRITY=$(jq -r '.tools.npm_tar_integrity' versions.json)" >> $GITHUB_OUTPUT
             echo "BUN_VERSION=$(jq -r '.tools.bun' versions.json)" >> $GITHUB_OUTPUT
             echo "PLAYWRIGHT_VERSION=$(jq -r '.tools.playwright' versions.json)" >> $GITHUB_OUTPUT
             echo "COMPOSER_VERSION=$(jq -r '.tools.composer' versions.json)" >> $GITHUB_OUTPUT
@@ -716,6 +722,8 @@ jobs:
           PLAYWRIGHT_VERSION=${{ steps.versions.outputs.PLAYWRIGHT_VERSION }}
           BUN_VERSION=${{ steps.versions.outputs.BUN_VERSION }}
           NPM_VERSION=${{ steps.versions.outputs.NPM_VERSION }}
+          NPM_TAR_VERSION=${{ steps.versions.outputs.NPM_TAR_VERSION }}
+          NPM_TAR_INTEGRITY=${{ steps.versions.outputs.NPM_TAR_INTEGRITY }}
           SPX_VERSION=${{ steps.versions.outputs.SPX_VERSION }}
           TELEMETRY_NATIVE_VERSION=${{ steps.versions.outputs.TELEMETRY_NATIVE_VERSION }}
           VERSIONS
