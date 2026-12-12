@@ -33,6 +33,8 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}/nginx
+  # As _build-image.yml: no build record artifact.
+  DOCKER_BUILD_RECORD_UPLOAD: false
 
 jobs:
   build-matrix:
