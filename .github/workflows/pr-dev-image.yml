@@ -25,6 +25,10 @@ concurrency:
   group: pr-dev-image-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
+# As _build-image.yml: no build record artifact.
+env:
+  DOCKER_BUILD_RECORD_UPLOAD: false
+
 jobs:
   build:
     # Fork PRs get no package-write token; skip instead of failing.
