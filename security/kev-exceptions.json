@@ -29,8 +29,15 @@
       "id": "CVE-2026-123158",
       "package": "openssh-client",
       "channel": "2",
-      "reason": "Password authentication bypass in sshd (upstream fix 4353fdc touches only auth-passwd.c and the crypt compat layer). The v2 PHP images ship openssh-client only, pulled in by git for Composer; there is no sshd binary and no openssh-server package (verified 2026-11-09 on php-fpm-nginx:8.5-trixie-dev-v2). Trivy matches the source package name. Debian 13 had no fixed openssh build on 2026-11-09; once it does, this exception stops applying (fixable KEV entries are never excepted) and the watch rebuilds. Short expiry forces a re-check.",
-      "expires": "2026-12-09"
+      "reason": "Password authentication bypass in sshd (upstream fix 4353fdc touches only auth-passwd.c and the crypt compat layer). Debian's security tracker: 'Only affects OpenSSH when used with the musl libc library and without PAM, Debian built binary packages are not affected', urgency unimportant, fixed only in forky/sid (1:10.6p2-1). The v2 PHP images ship openssh-client 1:10.0p1-7+deb13u4 only, pulled in by git for Composer; openssh-server is not installed and there is no /usr/sbin/sshd (verified 2026-12-14 on php-fpm-nginx:8.5-trixie-dev-v2, first 2026-11-09). Trivy matches the source package name. Once Debian 13 ships a fixed build, this exception stops applying (fixable KEV entries are never excepted) and the watch rebuilds. Renewed 2026-12-14; the short expiry forces a re-check.",
+      "expires": "2027-03-14"
+    },
+    {
+      "id": "CVE-2026-123158",
+      "package": "openssh-client",
+      "channel": "1",
+      "reason": "Password authentication bypass in sshd (upstream fix 4353fdc touches only auth-passwd.c and the crypt compat layer). Debian's security tracker: 'Only affects OpenSSH when used with the musl libc library and without PAM, Debian built binary packages are not affected', urgency unimportant, fixed only in forky/sid (1:10.6p2-1). The v1 PHP images ship openssh-client 1:9.2p1-2+deb12u10 only, pulled in by git for Composer; openssh-server is not installed and there is no /usr/sbin/sshd (verified 2026-12-14 on php-fpm-nginx:8.5-bookworm-dev-v1 and 8.2-bookworm-v1). Trivy matches the source package name. Once Debian 12 ships a fixed build, this exception stops applying and the watch rebuilds. Short expiry forces a re-check.",
+      "expires": "2027-03-14"
     }
   ]
 }
