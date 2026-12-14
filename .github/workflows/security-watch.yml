@@ -68,10 +68,20 @@ jobs:
         with:
           path: .build/trivy-db
           key: security-db-${{ steps.db.outputs.bucket }}
+      # The evidence (40-80 MB an hour) goes to R2, not to Actions artifacts: cboxdk's 500 MB of
+      # artifact storage is shared by every repository and accrues per hour, so a day of these
+      # filled it and blocked every repository's uploads for the rest of the month. The bucket
+      # (cboxdk/infra scripts/ci_evidence_bucket.py) deletes objects after 14 days.
       - name: Keep scan evidence even when mitigation is needed
         if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: published-image-security
-          path: .build/security-results/
-          retention-days: 1
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_CI_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_CI_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_CI_ENDPOINT: ${{ secrets.R2_CI_ENDPOINT }}
+          R2_CI_BUCKET: ${{ secrets.R2_CI_BUCKET }}
+          PREFIX: php-baseimages/security-watch/${{ github.run_id }}-${{ github.run_attempt }}/
+        run: |
+          [ -d .build/security-results ] || { echo "No scan results to keep."; exit 0; }
+          aws s3 cp --recursive --only-show-errors --endpoint-url "$R2_CI_ENDPOINT" .build/security-results/ "s3://$R2_CI_BUCKET/$PREFIX"
+          echo "Scan evidence: \`$PREFIX\` in the R2 bucket for CI evidence (kept 14 days)" >> "$GITHUB_STEP_SUMMARY"
