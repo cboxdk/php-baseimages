@@ -194,6 +194,8 @@ jobs:
             echo "MSGPACK_VERSION=$(jq -r '.extensions.msgpack' versions.json)" >> $GITHUB_OUTPUT
             echo "OPENTELEMETRY_VERSION=$(jq -r '.extensions.opentelemetry // "1.2.1"' versions.json)" >> $GITHUB_OUTPUT
             echo "NODE_VERSION=$(jq -r '.node.version' versions.json)" >> $GITHUB_OUTPUT
+            echo "NPM_TAR_VERSION=$(jq -r '.tools.npm_tar' versions.json)" >> $GITHUB_OUTPUT
+            echo "NPM_TAR_INTEGRITY=$(jq -r '.tools.npm_tar_integrity' versions.json)" >> $GITHUB_OUTPUT
             echo "CBOX_INIT_VERSION=$(jq -r '.tools.cbox_init' versions.json)" >> $GITHUB_OUTPUT
             echo "TELEMETRY_NATIVE_VERSION=$(jq -r '.extensions.telemetry_native // "0.1.0"' versions.json)" >> $GITHUB_OUTPUT
             echo "XDEBUG_VERSION=$(jq -r '.extensions.xdebug // "3.4.0"' versions.json)" >> $GITHUB_OUTPUT
@@ -331,6 +333,8 @@ jobs:
           MSGPACK_VERSION=${{ steps.versions.outputs.MSGPACK_VERSION }}
           OPENTELEMETRY_VERSION=${{ steps.versions.outputs.OPENTELEMETRY_VERSION }}
           NODE_VERSION=${{ steps.versions.outputs.NODE_VERSION }}
+          NPM_TAR_VERSION=${{ steps.versions.outputs.NPM_TAR_VERSION }}
+          NPM_TAR_INTEGRITY=${{ steps.versions.outputs.NPM_TAR_INTEGRITY }}
           TELEMETRY_NATIVE_VERSION=${{ steps.versions.outputs.TELEMETRY_NATIVE_VERSION }}
           VERSIONS
             # Dev tier also needs xdebug/pcov versions
@@ -463,6 +467,8 @@ jobs:
             echo "MSGPACK_VERSION=$(jq -r '.extensions.msgpack' versions.json)" >> $GITHUB_OUTPUT
             echo "OPENTELEMETRY_VERSION=$(jq -r '.extensions.opentelemetry // "1.2.1"' versions.json)" >> $GITHUB_OUTPUT
             echo "NODE_VERSION=$(jq -r '.node.version' versions.json)" >> $GITHUB_OUTPUT
+            echo "NPM_TAR_VERSION=$(jq -r '.tools.npm_tar' versions.json)" >> $GITHUB_OUTPUT
+            echo "NPM_TAR_INTEGRITY=$(jq -r '.tools.npm_tar_integrity' versions.json)" >> $GITHUB_OUTPUT
             echo "CBOX_INIT_VERSION=$(jq -r '.tools.cbox_init' versions.json)" >> $GITHUB_OUTPUT
             echo "TELEMETRY_NATIVE_VERSION=$(jq -r '.extensions.telemetry_native // "0.1.0"' versions.json)" >> $GITHUB_OUTPUT
             echo "XDEBUG_VERSION=$(jq -r '.extensions.xdebug // "3.4.0"' versions.json)" >> $GITHUB_OUTPUT
@@ -600,6 +606,8 @@ jobs:
           MSGPACK_VERSION=${{ steps.versions.outputs.MSGPACK_VERSION }}
           OPENTELEMETRY_VERSION=${{ steps.versions.outputs.OPENTELEMETRY_VERSION }}
           NODE_VERSION=${{ steps.versions.outputs.NODE_VERSION }}
+          NPM_TAR_VERSION=${{ steps.versions.outputs.NPM_TAR_VERSION }}
+          NPM_TAR_INTEGRITY=${{ steps.versions.outputs.NPM_TAR_INTEGRITY }}
           TELEMETRY_NATIVE_VERSION=${{ steps.versions.outputs.TELEMETRY_NATIVE_VERSION }}
           VERSIONS
             # Dev tier also needs xdebug/pcov versions

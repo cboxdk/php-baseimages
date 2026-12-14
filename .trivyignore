@@ -188,3 +188,9 @@ CVE-2026-102276
 CVE-2026-102278
 
 
+# [HIGH] cross-spawn: command/argument injection on Windows only (cmd.exe quoting); npm 10.9.9, bundled with Node 22.23.3, ships 7.0.6; v1 images are Linux (added 2026-12-14)
+CVE-2026-137197
+# [HIGH] cross-spawn: command injection on Windows when spawning batch files; same npm-bundled 7.0.6 (added 2026-12-14)
+CVE-2026-137198
+# [HIGH] cross-spawn: argument injection on Windows via backslashes before a double quote; same npm-bundled 7.0.6 (added 2026-12-14)
+CVE-2026-137199
