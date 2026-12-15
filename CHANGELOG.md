@@ -4,6 +4,9 @@ All notable changes to Cbox PHP Base Images.
 
 ## [Unreleased]
 
+### Changed
+- **A Laravel cache that fails to build now stops the container.** With `LARAVEL_OPTIMIZE_ENABLED=true`, the `php-fpm-nginx` entrypoint ran `config:cache`, `route:cache` and `view:cache` and ignored their exit codes, so a route that cannot be cached (a closure route, a duplicate route name) or a broken config file left the app running uncached or on a stale cache, and only the startup log said so. The entrypoint now exits with the failing command named, the way a failed migration already does. Set `LARAVEL_OPTIMIZE_ALLOW_FAILURE=true` to log a warning and continue. **If a container stops on this after upgrading, that cache was not being built before either**
+
 ## [2.2.0] - 2026-11-28
 
 ### Fixed

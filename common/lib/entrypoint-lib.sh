@@ -791,10 +791,20 @@ laravel_optimize() {
     [ ! -f "$workdir/artisan" ] && return 0
     ! is_true "${LARAVEL_OPTIMIZE_ENABLED:-false}" && return 0
 
+    # A cache that fails to build used to be skipped silently: the app then
+    # ran uncached (or on a stale cache) and only the pod log said so.
+    # Fail the start instead; LARAVEL_OPTIMIZE_ALLOW_FAILURE=true continues.
     log_info "Optimizing Laravel caches..."
-    php "$workdir/artisan" config:cache 2>&1 || true
-    php "$workdir/artisan" route:cache 2>&1 || true
-    php "$workdir/artisan" view:cache 2>&1 || true
+    local cmd
+    for cmd in config:cache route:cache view:cache; do
+        php "$workdir/artisan" "$cmd" 2>&1 && continue
+        if is_true "${LARAVEL_OPTIMIZE_ALLOW_FAILURE:-false}"; then
+            log_warn "php artisan $cmd failed - continuing (LARAVEL_OPTIMIZE_ALLOW_FAILURE=true)"
+        else
+            log_error "php artisan $cmd failed - aborting startup. Set LARAVEL_OPTIMIZE_ALLOW_FAILURE=true to continue on failure."
+            return 1
+        fi
+    done
 }
 
 ###########################################

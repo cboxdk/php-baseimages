@@ -1194,13 +1194,19 @@ fi
 
 # Optimize Laravel caches (uses lib function if available)
 if command -v laravel_optimize >/dev/null 2>&1; then
-    laravel_optimize "$WORKDIR"
+    laravel_optimize "$WORKDIR" || exit 1
 elif is_true "${LARAVEL_OPTIMIZE_ENABLED:-false}"; then
     [ -f "$WORKDIR/artisan" ] && {
         log_info "Optimizing Laravel caches..."
-        php artisan config:cache 2>&1 || true
-        php artisan route:cache 2>&1 || true
-        php artisan view:cache 2>&1 || true
+        for cmd in config:cache route:cache view:cache; do
+            php artisan "$cmd" 2>&1 && continue
+            if is_true "${LARAVEL_OPTIMIZE_ALLOW_FAILURE:-false}"; then
+                log_warn "php artisan $cmd failed - continuing (LARAVEL_OPTIMIZE_ALLOW_FAILURE=true)"
+            else
+                log_error "php artisan $cmd failed - aborting startup. Set LARAVEL_OPTIMIZE_ALLOW_FAILURE=true to continue on failure."
+                exit 1
+            fi
+        done
     }
 fi
 
