@@ -80,14 +80,14 @@
   },
   "tools": {
     "composer": "2.11.1",
-    "cbox_init": "3.10.0",
+    "cbox_init": "3.10.1",
     "pie": "1.5.2",
     "pie_sha256": "fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7",
     "bun": "1.3.14",
-    "fpm_exporter": "3.1.3",
+    "fpm_exporter": "3.1.4",
     "fpm_exporter_sha256": {
-      "linux-amd64": "9b19e878e5bfd8087e484f3df5a1e8b718bff03ef4a55c5ed35db8ab72931c50",
-      "linux-arm64": "617b9c039cda1822f070da0960cf8a40a194d3c5b09c2e72d3a6b971b5079d65"
+      "linux-amd64": "f563eac10ad53081b2ee876597671acabd54345616aab6af2d7ea160d27fd5ac",
+      "linux-arm64": "c8e99365e7e49c50c2c1d2d4e3e76bbf27abbfe438bbc0e08401313af9026cdb"
     },
     "playwright": "1.65.0",
     "npm": "12.2.3",

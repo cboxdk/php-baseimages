@@ -4,6 +4,9 @@ All notable changes to Cbox PHP Base Images.
 
 ## [Unreleased]
 
+### Security
+- **cbox-init 3.10.1 and fpm-exporter 3.1.4**, both built with Go 1.26.12, clear CVE-2026-97044 and CVE-2026-97047 (Go standard library and `golang.org/x/net`). cbox-init also moves to OpenTelemetry 1.47.0 for GO-2026-6974. The 3.10.0 and 3.1.3 binaries failed the pre-promotion scan, so no image had been published since 2026-12-16
+
 ## [2.2.0] - 2026-11-28
 
 ### Fixed
