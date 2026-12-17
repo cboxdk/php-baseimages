@@ -4,6 +4,9 @@ All notable changes to Cbox PHP Base Images.
 
 ## [Unreleased]
 
+### Security
+- **cbox-init 3.10.1 and fpm-exporter 3.1.4 on v1**, both built with Go 1.26.12, clear CVE-2026-97044 and CVE-2026-97047 (Go standard library and `golang.org/x/net`). cbox-init also moves to OpenTelemetry 1.47.0 for GO-2026-6974
+
 ### Changed
 - **cbox-init 3.10.0 on v1: an opt-in circuit breaker for restarts.** Set `CBOX_INIT_GLOBAL_RESTART_COOLDOWN` (for example `1m`) and a process that has spent `max_restart_attempts` stays failed (readiness red) and gets one more start after the cooldown, doubling up to `CBOX_INIT_GLOBAL_RESTART_COOLDOWN_MAX` (default `10m`), instead of being given up for good while the container runs. Unset, nothing changes. See the [cbox-init 3.10.0 release](https://github.com/cboxdk/init/releases/tag/v3.10.0)
 
