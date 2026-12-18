@@ -160,6 +160,8 @@ jobs:
     outputs:
       mode: ${{ steps.patch.outputs.mode }}
       digest: ${{ steps.build.outputs.digest || steps.patch.outputs.digest }}
+      # Old SBOM/provenance kept alongside a byte-identical reuse; space separated.
+      extra_digests: ${{ steps.patch.outputs.extra_digests }}
 
     steps:
       - name: Checkout repository
@@ -461,26 +463,6 @@ jobs:
           IMAGE_TYPE: ${{ inputs.image-type }}
         run: bash scripts/test-runtime-image.sh "$IMAGE" "$EXPECTED_PHP" "$TIER" "$IMAGE_TYPE"
 
-      - name: Export digest
-        if: github.event_name != 'pull_request'
-        run: |
-          rm -rf /tmp/digests && mkdir -p /tmp/digests
-          digest="${{ steps.build.outputs.digest || steps.patch.outputs.digest }}"
-          touch "/tmp/digests/${digest#sha256:}"
-          # Retain the old SBOM/provenance alongside byte-identical reuse.
-          for extra in ${{ steps.patch.outputs.extra_digests }}; do
-            touch "/tmp/digests/${extra#sha256:}"
-          done
-
-      - name: Upload digest
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v7
-        with:
-          name: digests-${{ inputs.cache-scope-prefix }}-${{ inputs.php-version }}-${{ inputs.os-variant }}-${{ inputs.tag-suffix || 'standard' }}-amd64
-          path: /tmp/digests/*
-          if-no-files-found: error
-          retention-days: 1
-
   # ─────────────────────────────────────────────────────────────────────────────
   # ARM64 build (native on GitHub-hosted ARM runner)
   # ─────────────────────────────────────────────────────────────────────────────
@@ -513,6 +495,8 @@ jobs:
     outputs:
       mode: ${{ steps.patch.outputs.mode }}
       digest: ${{ steps.build.outputs.digest || steps.patch.outputs.digest }}
+      # Old SBOM/provenance kept alongside a byte-identical reuse; space separated.
+      extra_digests: ${{ steps.patch.outputs.extra_digests }}
 
     steps:
       - name: Checkout repository
@@ -792,26 +776,6 @@ jobs:
           IMAGE_TYPE: ${{ inputs.image-type }}
         run: bash scripts/test-runtime-image.sh "$IMAGE" "$EXPECTED_PHP" "$TIER" "$IMAGE_TYPE"
 
-      - name: Export digest
-        if: github.event_name != 'pull_request'
-        run: |
-          rm -rf /tmp/digests && mkdir -p /tmp/digests
-          digest="${{ steps.build.outputs.digest || steps.patch.outputs.digest }}"
-          touch "/tmp/digests/${digest#sha256:}"
-          # Retain the old SBOM/provenance alongside byte-identical reuse.
-          for extra in ${{ steps.patch.outputs.extra_digests }}; do
-            touch "/tmp/digests/${extra#sha256:}"
-          done
-
-      - name: Upload digest
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v7
-        with:
-          name: digests-${{ inputs.cache-scope-prefix }}-${{ inputs.php-version }}-${{ inputs.os-variant }}-${{ inputs.tag-suffix || 'standard' }}-arm64
-          path: /tmp/digests/*
-          if-no-files-found: error
-          retention-days: 1
-
   # ─────────────────────────────────────────────────────────────────────────────
   # Merge: create multi-arch manifest from platform-specific digests
   # ─────────────────────────────────────────────────────────────────────────────
@@ -839,18 +803,20 @@ jobs:
       id-token: write
 
     steps:
-      - name: Download amd64 digest
-        uses: actions/download-artifact@v8
-        with:
-          name: digests-${{ inputs.cache-scope-prefix }}-${{ inputs.php-version }}-${{ inputs.os-variant }}-${{ inputs.tag-suffix || 'standard' }}-amd64
-          path: /tmp/digests
-
-      - name: Download arm64 digest
-        if: contains(inputs.platforms, 'linux/arm64')
-        uses: actions/download-artifact@v8
-        with:
-          name: digests-${{ inputs.cache-scope-prefix }}-${{ inputs.php-version }}-${{ inputs.os-variant }}-${{ inputs.tag-suffix || 'standard' }}-arm64
-          path: /tmp/digests
+      # The build jobs hand their digests over as job outputs. They used to be
+      # one empty file per digest in an Actions artifact: ~1,000 artifacts a
+      # day that counted against the org's artifact storage quota.
+      - name: Collect platform digests
+        env:
+          AMD64: ${{ needs.build-amd64.outputs.digest }} ${{ needs.build-amd64.outputs.extra_digests }}
+          ARM64: ${{ contains(inputs.platforms, 'linux/arm64') && format('{0} {1}', needs.build-arm64.outputs.digest, needs.build-arm64.outputs.extra_digests) || '' }}
+        run: |
+          rm -rf /tmp/digests && mkdir -p /tmp/digests
+          for digest in $AMD64 $ARM64; do
+            touch "/tmp/digests/${digest#sha256:}"
+          done
+          test -n "$(ls /tmp/digests)" || { echo "no digests from the build jobs" >&2; exit 1; }
+          ls /tmp/digests
 
       # Jobs have separate Docker credentials. The native builders' login
       # does not authenticate this runner for promotion or signing.
@@ -968,12 +934,6 @@ jobs:
       # every tag. Both architecture digests pass the vulnerability gate;
       # the functional smoke test runs natively on amd64.
       # ─────────────────────────────────────────────────────────────────────────
-      - name: Download amd64 digest for pre-promotion verification
-        uses: actions/download-artifact@v8
-        with:
-          name: digests-${{ inputs.cache-scope-prefix }}-${{ inputs.php-version }}-${{ inputs.os-variant }}-${{ inputs.tag-suffix || 'standard' }}-amd64
-          path: /tmp/digest-amd64
-
       - name: Resolve verification image ref
         id: verify_ref
         run: |
